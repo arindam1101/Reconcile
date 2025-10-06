@@ -1,0 +1,50 @@
+Reconcile/
+│
+├── backend/
+│   ├── app/
+│   │   ├── main.py                  # FastAPI entrypoint
+│   │   ├── config.py                # environment variables
+│   │   ├── models/                  # SQLAlchemy models
+│   │   │   ├── user.py
+│   │   │   ├── bank_account.py
+│   │   │   └── transaction.py
+│   │   ├── schemas/                 # Pydantic resources
+│   │   │   ├── user_schema.py
+│   │   │   └── transaction_schema.py
+│   │   ├── services/                # Business logic
+│   │   │   ├── aa_service.py        # Setu AA API integration
+│   │   │   ├── analytics_service.py # AI logic
+│   │   │   └── encryption_service.py
+│   │   ├── views/                   # FastAPI routes
+│   │   │   ├── auth_view.py
+│   │   │   ├── account_view.py
+│   │   │   ├── transaction_view.py
+│   │   │   └── analytics_view.py
+│   │   ├── utils/                   # helper functions (JWT, logging, etc.)
+│   │   └── __init__.py
+│   │
+│   ├── requirements.txt             # Python dependencies
+│   ├── .env                         # local dev config (DB URI, Setu keys)
+│   └── run.sh                       # startup script (optional)
+│
+└── frontend/
+    ├── pages/
+    │   ├── index.tsx                # login / landing
+    │   ├── dashboard.tsx            # dashboard view
+    │   ├── accounts.tsx             # bank linking
+    │   ├── analytics.tsx            # expense breakdown
+    │   └── settings.tsx
+    ├── components/
+    │   ├── Navbar.tsx
+    │   ├── DashboardCards.tsx
+    │   ├── ExpenseChart.tsx
+    │   ├── TransferSummary.tsx
+    │   └── Loader.tsx
+    ├── lib/
+    │   ├── api.ts                   # Axios / Fetch wrapper for FastAPI
+    │   └── auth.ts                  # JWT token handling
+    ├── styles/
+    │   └── globals.css
+    ├── package.json
+    ├── next.config.js
+    └── tsconfig.json
